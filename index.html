@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>해피나우</title>
+<meta name="claude:search" content="해피나우 회사 소개 페이지. 가볍게 즐기는 게임을 만드는 곳이라는 소개와 물통세우기 게임 화면, 게임 하기 버튼, 문의 메일과 개인정보 안내가 있는 파란 하늘색의 한 페이지 웹사이트.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="해피나우는 누구나 바로 웃으며 할 수 있는 가벼운 게임을 만듭니다. 첫 작품은 물통세우기!">
+<meta name="theme-color" content="#1477d4">
+<meta property="og:title" content="해피나우"><meta property="og:description" content="잠깐 해도 웃음이 나는 게임을 만들어요."><meta property="og:type" content="website"><meta property="og:url" content="https://happynow.haruro.com/"><meta property="og:image" content="https://happynow.haruro.com/img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Jua;src:url(jua-latin.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-206F;font-display:swap}
+@font-face{font-family:Jua;src:url(jua-korean.woff2) format("woff2");unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7AF,U+FF00-FFEF;font-display:swap}
+:root{color-scheme:light;--blue:#1477d4;--ink:#17213a;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,.logo,.btn{font-family:Jua,system-ui,sans-serif;font-weight:400;line-height:1.15;margin:0}
+.in{max-width:1080px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+header{background:var(--blue);color:#fff}
+header .in{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-size:25px;color:#fff;text-decoration:none}
+nav a{color:#fff;text-decoration:none;padding:12px 0 12px 20px;display:inline-block}
+.hero{background:linear-gradient(#1477d4,#53b4f5);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:min(560px,76vh)}
+.hero h1{font-size:clamp(38px,6vw,60px)}
+.hero p{font-size:19px;margin:16px 0 26px;max-width:26em}
+.pic{position:relative;align-self:stretch;min-height:300px}
+.pic img{position:absolute;filter:drop-shadow(0 14px 14px rgba(8,30,70,.32))}
+.pic .a{height:92%;left:50%;top:5%;transform:translateX(-50%)}
+.pic .b{height:52%;left:2%;bottom:-3%;transform:rotate(-34deg)}
+.pic .c{height:56%;right:0;bottom:-4%;transform:rotate(-8deg)}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);text-decoration:none;font-size:22px;padding:15px 30px 14px;border-radius:16px;box-shadow:0 5px 0 #c99a12}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a12}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section{padding-block:clamp(44px,6vw,76px)}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.shots img{width:100%;height:auto;border-radius:18px;display:block}
+.about{background:#fff3c9}
+.about p{max-width:36em;margin:0}
+footer{background:var(--ink);color:#fff;padding-block:40px}
+footer a{color:#fff;display:inline-block;padding:9px 18px 9px 0}
+footer p{margin:0 0 8px}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:38px}.pic{height:330px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:first-child{display:none}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#top">해피나우</a><nav><a href="#game">게임</a><a href="#about">소개</a><a href="#contact">문의</a></nav></div></header>
+<div class="hero" id="top"><div class="in"><div><h1>잠깐 해도<br>웃음이 나는 게임</h1><p>해피나우는 설명서 없이 바로 할 수 있는 가벼운 게임을 만듭니다.</p><a class="btn" href="https://jjprojj.github.io/multong/">물통세우기 하기</a></div>
+<div class="pic"><img class="b" src="img/potion.webp" alt=""><img class="c" src="img/cola.webp" alt=""><img class="a" src="img/water.webp" alt="물통세우기에 나오는 물통"></div></div></div>
+<section id="game"><div class="in"><h2>물통세우기</h2><p style="margin:0;max-width:36em">뚜껑을 잡고 휙 던져서 물통을 세우는 게임이에요. 놀이터 모래밭에서 시작해 할머니 집, 지하철, 남극을 지나 달나라까지 12곳에서 도전할 수 있어요.</p>
+<div class="shots"><img src="img/s1.webp" width="540" height="960" alt="물통세우기 게임 화면 1"><img src="img/s2.webp" width="540" height="960" alt="물통세우기 게임 화면 2"><img src="img/s3.webp" width="540" height="960" alt="물통세우기 게임 화면 3"><img src="img/s4.webp" width="540" height="960" alt="물통세우기 게임 화면 4"></div>
+<a class="btn" href="https://jjprojj.github.io/multong/">지금 해 보기</a></div></section>
+<section class="about" id="about"><div class="in"><h2>해피나우는요</h2><p>온라인 교육과 콘텐츠를 만드는 회사예요. 어려운 규칙보다 손으로 만지는 재미를 먼저 생각하고, 누구나 부담 없이 즐길 수 있는 게임을 만듭니다.</p></div></section>
+<footer id="contact"><div class="in"><h2>문의</h2><p>게임에서 이상한 점을 보았거나 하고 싶은 말이 있으면 메일로 알려 주세요.</p><a href="mailto:contact@happynow.haruro.com">contact@happynow.haruro.com</a><a href="https://jjprojj.github.io/multong/privacy.html">개인정보처리방침</a><p style="margin-top:14px;opacity:.8">© 2026 해피나우 (HappyNow)</p></div></footer>
+</body></html>
