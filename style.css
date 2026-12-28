@@ -76,3 +76,11 @@ section>.in>.sub{margin-bottom:18px}
 .wg a{display:block;background:#e8f3fd;border-radius:18px;padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:background .15s}.wg a:hover{background:#ffe08a}.wg a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wg b{display:block;font-size:18px;line-height:1.4;font-weight:700;word-break:keep-all}.wg span{display:block;margin-top:6px;font-size:16px;color:#1360ab}.wg i{font-style:normal}
 @media(max-width:900px){.wg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}@media(max-width:640px){.when{padding-block:32px 0}.when+section{padding-top:44px}.wg a{padding:15px 14px}.wg b{font-size:17px}}
+/* 서비스 묶음: 왼쪽 이름, 오른쪽 카드 네 장 */
+.gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding-top:28px;margin-top:28px;border-top:2px solid #c9dff3;scroll-margin-top:0}.sub+.gr{margin-top:8px;border-top:0;padding-top:12px}
+.gr .kg{grid-template-columns:repeat(2,minmax(0,1fr))}.gh h3{font-size:30px;line-height:1.25}.gh p{margin-top:8px;font-size:17px;line-height:1.55;max-width:13em;word-break:keep-all}
+@media(max-width:1020px){.gr{grid-template-columns:minmax(0,1fr);gap:14px}.gh p{max-width:none;margin-top:4px}}
+@media(max-width:640px){.gr .kg{grid-template-columns:minmax(0,1fr)}.gh h3{font-size:26px}}
+.wg span{line-height:1.45;word-break:keep-all}
+.wg b{font-family:Jua,sans-serif;font-weight:400;font-size:22px}@media(max-width:640px){.wg b{font-size:20px}}
+@media(min-width:1021px){.gh{position:sticky;top:28px;align-self:start}}
