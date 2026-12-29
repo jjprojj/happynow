@@ -1,0 +1,30 @@
+{
+ "id": "/witjip/",
+ "name": "윗집 아랫집 (체험판)",
+ "short_name": "윗집 아랫집 (체험판)",
+ "description": "들은 박자 그대로 톡톡톡! 층간소음 박자 게임의 첫 두 스테이지를 웹에서 체험해 보세요.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fceecc",
+ "theme_color": "#fceecc",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon/icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon/icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

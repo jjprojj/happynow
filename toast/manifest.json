@@ -1,0 +1,30 @@
+{
+ "id": "/toast/",
+ "name": "내일도 토스트 (체험판)",
+ "short_name": "내일도 토스트 (체험판)",
+ "description": "착착 굽다 보면 힘이 나는 토스트 가게. 첫 사흘을 웹에서 체험해 보세요.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffcf3f",
+ "theme_color": "#ffcf3f",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon/icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon/icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

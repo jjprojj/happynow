@@ -54,13 +54,13 @@ footer{background:var(--ink);color:#fff;padding-block:40px}footer a{display:inli
 /* 메인 카드: 가로로 넓게. 왼쪽 이름, 오른쪽 화면 두 장 */
 .st{font-size:13px;padding:3px 9px}.top .st{font-size:15px;padding:6px 13px}
 .kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.kc{position:relative;display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);height:196px;border-radius:22px;overflow:hidden;background:var(--c);color:var(--k);transition:transform .15s}.kc:hover{transform:translateY(-3px)}
+.kc{position:relative;display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);min-height:196px;border-radius:22px;overflow:hidden;background:var(--c);color:var(--k);transition:transform .15s}.kc:hover{transform:translateY(-3px)}
 .kt{padding:14px 0 14px 16px;align-self:center;position:relative;z-index:3}.kt h3{font-size:20.500px;letter-spacing:-.02em}.kt small{font-size:15px;display:block}.kt a{text-decoration:none}.kt a::after{content:"";position:absolute;inset:0;width:100vw}.kt p{font-size:15px;line-height:1.35;margin-top:5px}.kt .st{margin-bottom:8px}
 .kp{position:relative}.kp img{position:absolute;max-width:none;width:122px;border:5px solid #17213a;border-radius:20px;background:#17213a;box-shadow:0 0 0 1.500px rgba(255,255,255,.8),0 10px 22px rgba(8,20,50,.32)}.kp .fr{left:8px;top:18px;z-index:2}.kp .bk{left:96px;top:36px;transform:rotate(6deg)}
 .kc:focus-within{outline:3px solid var(--ink);outline-offset:3px}.kt a:focus-visible{outline:0}
 section>.in>.sub{margin-bottom:18px}
 @media(max-width:1020px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.kg{grid-template-columns:minmax(0,1fr);gap:12px}.kc{height:172px}.kp img{width:116px}.kp .bk{left:92px}}
+@media(max-width:640px){.kg{grid-template-columns:minmax(0,1fr);gap:12px}.kc{min-height:172px}.kp img{width:116px}.kp .bk{left:92px}}
 @media(prefers-reduced-motion:reduce){.kc{transition:none}.kc:hover{transform:none}}
 @media(min-width:641px) and (max-width:1020px){.quick .in{grid-template-columns:repeat(6,minmax(0,1fr))}.quick a{font-size:14px}}
 @media(max-width:640px){.quick .in{grid-template-columns:repeat(4,minmax(0,1fr))}.quick a{font-size:14px}.quick img{width:54px;height:54px}}
@@ -84,3 +84,7 @@ section>.in>.sub{margin-bottom:18px}
 .wg span{line-height:1.45;word-break:keep-all}
 .wg b{font-family:Jua,sans-serif;font-weight:400;font-size:22px}@media(max-width:640px){.wg b{font-size:20px}}
 @media(min-width:1021px){.gh{position:sticky;top:28px;align-self:start}}
+
+/* 웹 체험 단추: 카드 안에서 바로 체험판으로. 카드 높이는 글자가 커지면 같이 늘어난다(휴대폰 큰 글씨 설정) */
+.kt .try{position:relative;z-index:4;display:inline-flex;align-items:center;margin-top:10px;min-height:36px;padding:6px 13px;border-radius:12px;background:#ffd23f;color:#17213a;box-shadow:0 3px 0 rgba(8,20,50,.45);font-size:14.500px;font-weight:700;line-height:1.2;white-space:nowrap}.kt .try::after{content:none}.kt .try:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(8,20,50,.45)}.kt .try:focus-visible{outline:3px solid #17213a;outline-offset:2px}
+.kp .fr{top:max(18px,calc(100% - 176px))}.kp .bk{top:max(36px,calc(100% - 158px))}
