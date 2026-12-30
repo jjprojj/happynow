@@ -93,6 +93,7 @@ h1{margin:min(40px,4vh) 0 0;font:400 clamp(48px,min(20cqw,9.2vh),84px)/.98 "Blac
 #lv button,.pk button{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;text-align:left;min-height:70px;padding:9px 14px;background:var(--yel);border:4px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
 #lv button:active,.pk button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #lv b,.pk b{font:400 24px/1.05 "Black Han Sans","Do Hyeon",sans-serif;word-break:keep-all}#lv em,.pk em{font-style:normal;font-size:15px;line-height:1.1;white-space:nowrap}#lv small,.pk small{grid-column:1/-1;font-size:17px;line-height:1.15;word-break:keep-all}
+.ms{grid-template-columns:46px 1fr!important;margin:0 0 14px!important}.ms .cb{grid-template-columns:1fr 1.18fr 1fr}.ms .cb button{font-size:18px!important}#pause .ms{margin:16px 0 0!important}#intro .ms{margin:2px 0 13px!important}#how #hR{margin-bottom:11px}@media(max-height:700px){#intro .ms{margin:0 0 8px!important}#intro .ms .cb button{min-height:42px}#intro #iC p{margin:6px 0 3px}#intro #iC{margin-bottom:-6px}#intro #iT:empty{margin:4px 0}}
 [hidden]{display:none!important}
 #dBack,#dHow{min-width:0;font-size:19px;white-space:nowrap}#day .two{grid-template-columns:1fr 1fr}#fGo{width:100%}
 .pk{gap:8px!important;margin:10px 0 12px!important}.pk button{min-height:62px!important;padding:7px 13px!important}.pk em{color:var(--red);letter-spacing:1px}.pk em i{color:#d9b04a;font-style:normal;opacity:.55}.pk small{grid-column:1!important;font-size:16px!important}.pk small.rc{grid-column:2!important;text-align:right}
@@ -170,7 +171,7 @@ h1 small{display:table;margin:.42em auto 0;padding:.2em .7em .14em;font-size:.36
       <button class="b w" id="go">미트 치기 45초</button>
       <button class="b w" id="goDay">자유 스파링</button>
       <div class="lnks"><button class="lnk" id="goRe">처음 이야기 보기</button><a class="lnk" href="../games/box/">게임 소개</a></div>
-      <p class="note" id="rec">버전 9.0</p>
+      <p class="note" id="rec">버전 9.1</p>
     </div>
   </section>
 
@@ -240,6 +241,7 @@ h1 small{display:table;margin:.42em auto 0;padding:.2em .7em .14em;font-size:.36
       <span class="new" id="hK"></span>
       <h2>색만 보면 돼요</h2>
       <div id="hR"></div>
+      <div class="cr ms" id="msH" role="group" aria-label="미트 치기 음악 고르기"><b>음악</b><div class="cb"><button>밝게</button><button>묵직하게</button><button>빠르게</button></div></div>
       <div class="act two"><button class="b w" id="hGo">바로 시작</button><button class="b" id="hPr">연습하고 시작</button></div>
     </div>
   </section>
@@ -262,6 +264,7 @@ h1 small{display:table;margin:.42em auto 0;padding:.2em .7em .14em;font-size:.36
       <div id="iC" hidden><div class="cr"><b>1번</b><div id="iB" class="cb"></div></div><div class="cr"><b>2번</b><div id="iD" class="cb"></div></div><p>칸을 누르고 여기서 골라요</p><div id="iP" class="cb pck"></div><small>화살표는 손가락으로 쓰는 방향이에요</small></div>
       <div id="iHw" class="hwk" hidden></div>
       <ul id="iT"></ul>
+      <div class="cr ms" id="msI" role="group" aria-label="미트 치기 음악 고르기" hidden><b>음악</b><div class="cb"><button>밝게</button><button>묵직하게</button><button>빠르게</button></div></div>
       <div class="act two" id="iAct"><button class="b w" id="iBack">목록</button><button class="b w" id="iQk" hidden>바로 시작</button><button class="b" id="iGo">시작</button></div>
     </div>
   </section>
@@ -269,6 +272,7 @@ h1 small{display:table;margin:.42em auto 0;padding:.2em .7em .14em;font-size:.36
   <section class="scr" id="pause" hidden>
     <div class="card">
       <h2>물 한 모금 마시는 중</h2>
+      <div class="cr ms" id="msP" role="group" aria-label="미트 치기 음악 고르기" hidden><b>음악</b><div class="cb"><button>밝게</button><button>묵직하게</button><button>빠르게</button></div></div>
       <div class="act" style="margin-top:16px">
         <button class="b" id="resume">계속하기</button>
         <button class="b w" id="quit">그만하기</button>
@@ -1227,7 +1231,7 @@ function list(){mode='title';M=null;kim=null;resetFx();show('list');const nxt=pr
   $('rows').innerHTML=h;for(const r of $('rows').querySelectorAll('.cell'))r.onclick=()=>openPlay(+r.dataset.i);$('rows').querySelector('.sto').onclick=()=>{audio();introStory(1)};$('rows').querySelector('.end').onclick=()=>{trialEnd();return;if(!can(24)){snd('miss');toast('12주를 마치면 열려요');return}audio();endStory(1)};const n=$('rows').querySelector('.nx');if(n&&(nxt>3||nxt<0))$('rows').scrollTop=n.parentNode.offsetTop-$('rows').offsetTop-70}
 
 function intro(m){audio();resetFx();mode='intro';M={...m,def:{},hint:{}};stats=null;kim=null;if(m.foe!=='coach'){for(const k in KB)KB[k]=0;kim={o:LOOK[m.foe],hp:HP,hg:HP,ht:-9e9,cut:-9e9,st:'talk',t0:gt,mad:0,belly:0,evT:-9e9,ci:0,my:3}}
-  $('iK').textContent=m.wk+'주 · '+m.kind;$('iA').textContent=m.les?'배우는 것':'버릇';$('iB2').textContent=m.les?'이렇게':'이기는 법';$('iN').textContent=m.nm;const ment=m.les?m.say:CMT[m.wk];$('iS').innerHTML=(m.les||m.foe==='coach'?'':'<small>관장님</small> ')+'“'+ment+'”';if(VT[ment])vPlay(VT[ment],.25);$('iH').textContent=m.habit;$('iW').textContent=m.win;$('iT').innerHTML=m.tips.map(t=>`<li>${t}</li>`).join('');
+  $('msI').hidden=!m.les;$('iK').textContent=m.wk+'주 · '+m.kind;$('iA').textContent=m.les?'배우는 것':'버릇';$('iB2').textContent=m.les?'이렇게':'이기는 법';$('iN').textContent=m.nm;const ment=m.les?m.say:CMT[m.wk];$('iS').innerHTML=(m.les||m.foe==='coach'?'':'<small>관장님</small> ')+'“'+ment+'”';if(VT[ment])vPlay(VT[ment],.25);$('iH').textContent=m.habit;$('iW').textContent=m.win;$('iT').innerHTML=m.tips.map(t=>`<li>${t}</li>`).join('');
   const rw=ROW[m.id],tu=TUT[m.id],C=['잽','투','훅','어퍼','슥'];$('iR').innerHTML=rw?rw.map(hwRow).join(''):'';$('iR').hidden=!rw;$('intro').querySelector('dl').hidden=!!tu;$('iT').hidden=!!rw||!!m.cmb||!!m.free;{const q=m.free&&!m.les?HW[hwOf(m)]:0;$('iHw').hidden=!q;if(q){$('iHw').innerHTML=`<i>오늘 숙제</i><b>${hwA(q)}</b>${m.cmb?'':q.s}`;$('iB2').textContent='오늘은';$('iW').textContent='이기려고 하지 말고, 배운 것 하나만 해 봐요.';$('intro').querySelector('dl').hidden=!!m.cmb;const hv=VT['숙제:'+hwOf(m)],md=VT[ment]?vDur(VT[ment],0):0;if(hv)setTimeout(()=>{if(mode==='intro'&&M&&key(M)===key(m)&&vLeft()<=0)vPlay(hv)},md+700)}}
   $('iC').hidden=!m.cmb;if(m.cmb){let at=0;const face=t=>/^(왼|오른)/.test(t)?`<i>${t[0]==='왼'?'왼':'오른'}</i>${t.replace(/^(왼|오른)/,'')}`:t,ar=t=>CKA[t]?`<u>${CKA[t][1]?'↑':CKA[t][0]>0?'→':'←'}</u>`:'';const dr=()=>{[['iB',cA,0],['iD',cB,4]].forEach(([id,A,o])=>{$(id).innerHTML=A.map((t,i)=>`<button aria-label="${o?2:1}번 콤보 ${i+1}번째 ${t}"${o+i===at?' class="on"':''}>${face(lab(A)[i])}</button>`).join('');[...$(id).children].forEach((b,i)=>b.onclick=()=>{at=o+i;dr()})});
     const L=at<4?cA:cB;$('iP').innerHTML=Object.keys(CK).map(t=>`<button aria-label="${t}"${L[at%4]===t?' class="on"':''}>${face(t)}${ar(t)}</button>`).join('');[...$('iP').children].forEach((b,i)=>b.onclick=()=>{L[at%4]=Object.keys(CK)[i];mem.set(at<4?'cA2':'cB2',L);at=(at+1)%8;dr()})};dr()}
@@ -1347,7 +1351,7 @@ const lockTxt=n=>n>TRIAL?'정식판에서 만나요':`${Math.ceil(n/2)}주를 �
 const breath=()=>.5+.5*Math.sin(gt/(kim&&kim.st==='phone'?130:105));
 
 /* ---------- 화면 전환 ---------- */
-function show(id){for(const i of['title','result','pause','list','intro','level','how','day','fhow','story'])$(i).hidden=i!==id;$('bPause').hidden=!!id}
+function show(id){msV=0;for(const i of['title','result','pause','list','intro','level','how','day','fhow','story'])$(i).hidden=i!==id;$('bPause').hidden=!!id}
 const stampH=(h,n,N)=>`<span>출석</span>${h?'<span>참<br>잘했어요</span>':`<span class="no">숙제<br>${n}/${N}</span>`}`;
 function result(o){const F=$('rF'),L=o.ln;$('rJ').hidden=!L;F.parentNode.hidden=!!L;$('rG').className=L?'lr':'st';if(L){$('rJ').innerHTML=stampH(L.hd,L.n,L.N);o={face:-1,s:'',g:[],...o,face:-1,st:undefined,nw:0,sub:''};const jw=jingle();if(VT['오늘도 고생했어요!'])vPlay(VT['오늘도 고생했어요!'],jw||.25)}F.hidden=!(o.face>=0);if(o.face>=0){const m=c;c=F.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,240,240);ell(120,120,114,114);ol(o.face>=3?'#ffd9d2':'#d9f0ee',7);myFace(120,130,76,o.face,400);c=m}$('rT').textContent=o.t;$('rS').textContent=o.s;$('rN').style.display=o.nw?'':'none';$('rG').innerHTML=L?L.rows.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):o.g.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');$('rW').innerHTML=o.st===undefined?'':starsTxt(o.st);$('rP').textContent=o.sub||'';
   for(const [i,b] of[['again',o.b1],['other',o.b2],['home',o.b3||['처음으로',title]]]){$(i).textContent=b[0];$(i).onclick=b[1]}$('home').hidden=o.b2[0]===(o.b3||[])[0];show('result')}
@@ -1368,32 +1372,37 @@ function title(){mode='title';M=null;resetFx();kim=null;show('title');homeUi();$
 function homeUi(){const f=!mem.get('st.0',0)&&!openAll,B=(id,t,n)=>{const ok=can(n);$(id).className='b w'+(ok?'':' lk');$(id).innerHTML=t+(ok?'':`<small>${lockTxt(n)}</small>`);$(id).hidden=f};$('goSt').hidden=!f;$('goKim').hidden=f;$('goKim').textContent=prog>=24?'12주 과정':`12주 과정 · ${Math.min(2,(prog>>1)+1)}주`;B('go','미트 치기 45초',2);B('goDay','자유 스파링',10);$('goRe').hidden=f;}
 $('goSt').onclick=introStory;$('goRe').onclick=introStory;
 const lkd=(n,f)=>()=>{audio();if(can(n))f();else{snd('miss');toast(lockTxt(n))}};$('go').onclick=lkd(2,()=>level());$('hGo').onclick=()=>startMitt();$('hPr').onclick=()=>startMitt(1);$('vBack').onclick=title;$('goKim').onclick=list;$('goDay').onclick=lkd(10,()=>day());$('dBack').onclick=title;$('dHow').onclick=()=>fgo(null,1);$('lBack').onclick=title;$('quit').onclick=()=>{paused=false;M?M.mt?level():M.wk?list():day():title()};
-const pause=v=>{if(v&&mode!=='mitt'&&mode!=='kim')return;if(v)vStop();paused=v;show(v?'pause':null)};
+const pause=v=>{if(v&&mode!=='mitt'&&mode!=='kim')return;$('msP').hidden=!(mode==='mitt'&&M&&M.les);if(v)vStop();paused=v;show(v?'pause':null)};
 $('bPause').onclick=()=>pause(true);$('resume').onclick=()=>{pause(false);last=performance.now()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 /* ---------- 배경음악: 구글 AI로 만든 곡. 구령이 나올 때는 저절로 작아진다 ----------
-   2 첫 화면·체육관, 3 계단에서 만난 사람, 4 미트 치기, 5 회원 스파링, 6 새벽반, 7 마지막 이야기, 9 출석 도장. a, b는 되풀이하는 구간(초) */
-const BGS={"2": {"d": "bgm/89_2.mp3", "a": 18.561, "b": 36.3388}, "3": {"d": "bgm/89_3.mp3", "a": 3.3481, "b": 46.9845}, "4": {"d": "bgm/89_4.mp3", "a": 2.167, "b": 50.167}, "9": {"d": "bgm/89_9.mp3", "a": 0, "b": 0}};
+   2 첫 화면·체육관, 3 계단에서 만난 사람, 4 관장님 지도스파링과 미트 치기 '빠르게', 5 회원 스파링, 6 새벽반, 7 마지막 이야기, 9 출석 도장, 10 미트 치기 '밝게', 11 미트 치기 '묵직하게'. a, b는 되풀이하는 구간(초) */
+const BGS={"2": {"d": "bgm/89_2.mp3", "a": 18.561, "b": 36.3388}, "3": {"d": "bgm/89_3.mp3", "a": 3.3481, "b": 46.9845}, "4": {"d": "bgm/89_4.mp3", "a": 2.167, "b": 50.167, "v": 1.42}, "9": {"d": "bgm/89_9.mp3", "a": 0, "b": 0}, "10": {"d": "bgm/89_10.mp3", "a": 2.1936, "b": 28.375, "v": 1.63}, "11": {"d": "bgm/89_11.mp3", "a": 2.739, "b": 46.3751, "v": 2.0}};
+/* 미트 치기 음악 고르기: msS 고른 자리(0 밝게, 1 묵직하게, 2 빠르게), msV 고르는 화면에서 들어 보는 중. 관장님 지도스파링은 늘 4번 곡 */
+const MSK=[10,11,4];let msS=mem.get('ms',0),msV=0;if(!MSK[msS])msS=0;
+const msUi=()=>{for(const g of document.querySelectorAll('.ms'))[...g.querySelectorAll('button')].forEach((b,i)=>{b.classList.toggle('on',i===msS);b.setAttribute('aria-pressed',i===msS)})};
+for(const g of document.querySelectorAll('.ms'))[...g.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{audio();msS=i;mem.set('ms',i);msV=1;msUi();if(muted)toast('소리가 꺼져 있어요')});msUi();
+const msOn=()=>msV||mode==='mitt'&&!!M&&!!M.les;
 let bgN=null,bgG=null,bgB={},bgT=0,bgU=[],bgQ=0,jgN=null;
 /* 지금 장면에 맞는 곡. 0이면 조용히: 글러브를 맞댈 때, 판이 끝나고 결과가 나올 때까지, 도장 소리가 울리는 동안 */
-const bgWant=()=>ST.on?ST.bg||2:mode==='mitt'?4:mode==='kim'&&kim?kim.st==='talk'?kim.fi?2:0:M&&M.foe==='dawn'?6:5:mode==='end'?$('result').hidden||AC.currentTime<bgQ?0:2:2;
+const bgWant=()=>ST.on?ST.bg||2:msOn()?MSK[msS]:mode==='mitt'?4:mode==='kim'&&kim?kim.st==='talk'?kim.fi?2:0:M&&M.foe==='dawn'?6:5:mode==='end'?$('result').hidden||AC.currentTime<bgQ?0:2:2;
 /* 곧 나올 곡을 미리 풀어 둔다 */
-const bgSoon=()=>ST.on?ST.nx||0:mode==='intro'&&M?M.foe==='coach'||!M.foe?4:M.foe==='dawn'?6:5:mode==='kim'&&M?M.foe==='dawn'?6:5:!$('day').hidden||!$('fhow').hidden?5:!$('level').hidden||!$('how').hidden?4:0;
+const bgSoon=()=>ST.on?ST.nx||0:mode==='intro'&&M?M.foe==='coach'||!M.foe?M.les?MSK[msS]:4:M.foe==='dawn'?6:5:mode==='kim'&&M?M.foe==='dawn'?6:5:!$('day').hidden||!$('fhow').hidden?5:!$('level').hidden||!$('how').hidden?MSK[msS]:0;
 function bgLoad(k){const o=BGS[k];if(!o||bgB[k]||!AC)return;bgB[k]=1;
   const dec=u=>AC.decodeAudioData(u,b=>{bgB[k]=b;if(k===9)return;bgU=bgU.filter(q=>q!==k);bgU.push(k);for(const q of[...bgU])if(bgU.length>3&&q!==k&&!(bgN&&bgN.k===q)){bgU=bgU.filter(z=>z!==q);delete bgB[q]}},()=>{});
   if(o.d.startsWith('data:')){const z=atob(o.d.split(',')[1]),u=new Uint8Array(z.length);for(let i=0;i<z.length;i++)u[i]=z.charCodeAt(i);dec(u.buffer)}
   else fetch(o.d).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(dec).catch(()=>setTimeout(()=>{if(bgB[k]===1)delete bgB[k]},4000))}
-function bgPlay(k){if(bgN&&bgN.k===k)return;if(bgN){const o=bgN;bgN=null;try{o.g.gain.setTargetAtTime(0,AC.currentTime,k?.12:.09);o.s.stop(AC.currentTime+.8)}catch(e){}}
+function bgPlay(k){const gv=msOn()?BGS[k]&&BGS[k].v||1:1;if(bgN&&bgN.k===k&&bgN.gv===gv)return;if(bgN){const o=bgN;bgN=null;try{o.g.gain.setTargetAtTime(0,AC.currentTime,k?.12:.09);o.s.stop(AC.currentTime+.8)}catch(e){}}
   if(!BGS[k])return;if(!bgB[k])bgLoad(k);if(bgB[k]===1||!bgB[k])return;if(!bgG){bgG=AC.createGain();bgG.gain.value=0;bgG.connect(mst)}
-  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=bgB[k];s.loop=true;s.loopStart=BGS[k].a;s.loopEnd=BGS[k].b;s.connect(g).connect(bgG);s.start();bgN={s,g,k};bgU=bgU.filter(q=>q!==k);bgU.push(k)}
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=bgB[k];s.loop=true;s.loopStart=BGS[k].a;s.loopEnd=BGS[k].b;g.gain.value=gv;s.connect(g).connect(bgG);s.start();bgN={s,g,k,gv};bgU=bgU.filter(q=>q!==k);bgU.push(k)}
 /* 출석 도장이 찍힐 때 한 번 울리는 소리. 울리는 동안 배경음악은 쉰다. 되돌려주는 값은 인사말을 늦출 시간(초) */
 function jingle(){const b=bgB[9];if(!AC||muted||!b||b===1)return 0;const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+.05;s.buffer=b;g.gain.setValueAtTime(.9,t);g.gain.setTargetAtTime(.5,t+1.12,.08);s.connect(g).connect(mst);s.start(t);jgN={s,g};s.onended=()=>{if(jgN&&jgN.s===s)jgN=null};bgQ=t+b.duration-.25;return 1.2}
 /* 크기: 첫 화면 > 경기 중 > 말하는 동안 */
-function bgVol(){if(muted||document.hidden)return 0;const g=mode==='mitt'||mode==='kim';if(vNode&&AC.currentTime<vEnd+.12)return g?.28:.22;if(paused)return .18;return g?.5:ST.on?.42:.6}
+function bgVol(){if(muted||document.hidden)return 0;const g=mode==='mitt'||mode==='kim';if(vNode&&AC.currentTime<vEnd+.12)return g?.28:.22;if(paused&&!msV)return .18;return g||msV?.5:ST.on?.42:.6}
 setInterval(()=>{if(!AC||AC.state!=='running')return;if(jgN&&(muted||mode!=='end')){const o=jgN;jgN=null;bgQ=0;o.g.gain.cancelScheduledValues(AC.currentTime);o.g.gain.setTargetAtTime(0,AC.currentTime,.06);o.s.stop(AC.currentTime+.4)}
   bgPlay(bgWant());bgLoad(9);const n=bgSoon();if(n)bgLoad(n);if(!bgG)return;const v=bgVol();if(v!==bgT){bgG.gain.setTargetAtTime(v,AC.currentTime,v<bgT?.05:.35);bgT=v}},90);
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){if(bgG){bgG.gain.cancelScheduledValues(AC.currentTime);bgG.gain.value=0;bgT=0}AC.suspend()}else AC.resume()});
-setTimeout(()=>{if(window.__g)__g.bg=()=>[AC?bgWant():0,bgN&&bgN.k,AC&&AC.state,bgG&&+bgG.gain.value.toFixed(3),jgN?1:0,vNode?1:0,[...bgU]]},0);
+setTimeout(()=>{if(window.__g)__g.ms=()=>[msS,msV,bgN&&bgN.gv];if(window.__g)__g.bg=()=>[AC?bgWant():0,bgN&&bgN.k,AC&&AC.state,bgG&&+bgG.gain.value.toFixed(3),jgN?1:0,vNode?1:0,[...bgU]]},0);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||ST.on||b.closest('#story')||vLeft()>0)return;audio();b.id==='bSnd'&&muted?setTimeout(()=>snd('tap')):snd('tap')},true);
 const sndUi=()=>{$('sndOn').style.display=muted?'none':'';$('sndOff').style.display=muted?'':'none'};
 $('bSnd').onclick=()=>{audio();muted=!muted;mem.set('mute',muted);if(muted)vStop();if(out)out.gain.value=muted?0:.9;sndUi()};
