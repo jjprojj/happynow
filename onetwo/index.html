@@ -1384,7 +1384,7 @@ const trialEnd=()=>play(async()=>{coachIn();await nap(400);pic('<div class="dark
 function openPlay(i){const m=ALL[i];audio();if(i>=TRIAL){trialEnd();return}if(!can(i)){snd('miss');toast('앞 판을 먼저 해야 열려요');return}
   const w=m.wk;if(GATE[w]&&ALL.findIndex(q=>q.wk===w)===i){ST.first=!mem.get('st.'+w,0);play(GATE[w],()=>{mem.set('st.'+w,1);intro(m)});return}intro(m)}
 function passed(m){const i=ALL.findIndex(q=>key(q)===key(m));if(m.wk&&i>=0&&(i===prog||OPEN&&i>prog)){prog=i+1;mem.set('prog',prog);return 1}return 0}
-const lockTxt=n=>n>TRIAL?'정식판에서 만나요':`${Math.ceil(n/2)}주를 마치면 열려요`,LVK=[2,4,8],FOEK={kim:10,nuna:12,old:14,dawn:24};
+const lockTxt=n=>n>TRIAL?'정식판에서 만나요':`${Math.ceil(n/2)}주를 마치면 열려요`,LVK=[2,4,99],FOEK={kim:10,nuna:12,old:14,dawn:24};
 
 const breath=()=>.5+.5*Math.sin(gt/(kim&&kim.st==='phone'?130:105));
 
@@ -1406,7 +1406,7 @@ const pickLv=n=>{setLv(n);how()};
 const LVT=['잽, 원투, 쨉쨉투','훅, 어퍼, 리버샷까지','슥빡, 막빡, 위빙까지, 더 빠르게'];
 function setLv(n){LV=n;mem.set('lv',n)}
 function level(){audio();mode='title';M=null;kim=null;show('level');$('lv').innerHTML=LVN.map((t,i)=>{const b=mem.get('best3'+(i?'.'+i:''),0);const ok=can(LVK[i]);return`<button class="${ok?'':'lk'}"><b>${t}</b><em>${!ok?'잠김':b?'최고 '+b.toLocaleString()+'점':''}</em><small>${ok?i===1&&!lw(3)?'훅, 어퍼. 배운 만큼 늘어나요':i===2&&!lw(6)?'더킹, 위빙'+(OPEN?'까지, 더 빠르게':'. 배운 만큼 늘어나요'):LVT[i]:lockTxt(LVK[i])}</small></button>`}).join('');[...$('lv').children].forEach((b,i)=>b.onclick=lkd(LVK[i],()=>pickLv(i)))}
-function title(){mode='title';M=null;resetFx();kim=null;show('title');homeUi();$('rec').innerHTML=(plays?`이 폰에서 ${plays}판<br>`:'')+(matchMedia('(pointer:fine)').matches?'PC: ← → 치기·옆으로, ↓ 위빙, ↑ 어퍼, H 훅<br>':'')+'체험판 (1~4주와 미트 치기)<br>목소리와 음악, 일부 그림은 AI로 만들었어요'}
+function title(){mode='title';M=null;resetFx();kim=null;show('title');homeUi();$('rec').innerHTML=(plays?`이 폰에서 ${plays}판<br>`:'')+(matchMedia('(pointer:fine)').matches?'PC: ← → 치기·옆으로, ↓ 위빙, ↑ 어퍼, H 훅<br>':'')+'체험판 (1~4주와 미트 치기 2단계까지)<br>목소리와 음악, 일부 그림은 AI로 만들었어요'}
 function homeUi(){const nw=!mem.get('st.0',0)&&!openAll,f=nw&&!OPEN,B=(id,t,n)=>{const ok=can(n);$(id).className='b w'+(ok?'':' lk');$(id).innerHTML=t+(ok?'':`<small>${lockTxt(n)}</small>`);$(id).hidden=f};$('goSt').hidden=!nw;$('goKim').hidden=f;$('goKim').className=nw?'b w':'b';$('goKim').textContent=OPEN?'12주 과정 · 4주까지 체험':`12주 과정 · ${Math.min(4,(prog>>1)+1)}주`;B('go','미트 치기 45초',2);B('goDay','자유 스파링',10);$('goRe').hidden=nw;}
 $('goSt').onclick=introStory;$('goRe').onclick=introStory;
 const lkd=(n,f)=>()=>{audio();if(can(n))f();else{snd('miss');toast(lockTxt(n))}};$('go').onclick=lkd(2,()=>level());$('hGo').onclick=()=>startMitt();$('hPr').onclick=()=>startMitt(1);$('vBack').onclick=title;$('goKim').onclick=list;$('goDay').onclick=lkd(10,()=>day());$('dBack').onclick=title;$('dHow').onclick=()=>fgo(null,1);$('lBack').onclick=title;$('quit').onclick=()=>{paused=false;M?M.mt?level():M.wk?list():day():title()};
