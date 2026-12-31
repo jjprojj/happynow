@@ -1513,7 +1513,7 @@ function mouth(k,y){
 }
 const HOOD='#c4c9d1',joy_=f=>f==='grin'||f==='joy'||f==='pain';
 function coach(){
-  const f=gt<faceTill?coachFace:'idle', hurt=gt<coachHurt, Y=BD.Y, bob=BD.D, back=(recoil[0]+recoil[1])*9;
+  const f=mode==='title'?'joy':gt<faceTill?coachFace:'idle', hurt=gt<coachHurt, Y=BD.Y, bob=BD.D, back=(recoil[0]+recoil[1])*9;
   const P=[mittPose(0),mittPose(1)], tw=(swing?Y*.1:-Y*.045)+(recoil[1]-recoil[0])*.05;
   c.save();c.translate(195,CY+bob);c.scale(cs,cs);
   ell(BD.X*.5,(H*.895-CY-bob)/cs,118+bob*.8,20);c.fillStyle='rgba(12,18,50,.4)';c.fill();
