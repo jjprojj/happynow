@@ -11,17 +11,17 @@
 <meta property="og:image" content="https://happynow.haruro.com/onetwo-gym/og.png">
 <meta property="og:url" content="https://happynow.haruro.com/onetwo-gym/">
 <link rel="icon" href="icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/black-han-sans-983d4465.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/do-hyeon-e8a45608.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="f/black-han-sans-2847f0db.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="f/do-hyeon-d9c51cd2.woff2">
 <link rel="preload" as="fetch" crossorigin href="s/v0-59a16c89.bin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
-@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-983d4465.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-l-54bb9c77.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
-@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-e8a45608.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-l-d1e68000.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
-@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-03a90c99.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-l-d247e553.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-2847f0db.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-l-f2269079.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-d9c51cd2.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-l-cce2edab.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-6db5e338.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-l-fad77d47.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
 
 :root{color-scheme:light;--ink:#1b1726;--teal:#2f9c9b;--red:#e5352b;--yel:#ffc62e;--cream:#fff6e2;--navy:#26356b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -182,7 +182,7 @@ h1 small{display:table;margin:.42em auto 0;padding:.2em .7em .14em;font-size:.36
       <button class="b w" id="go">미트 치기 45초</button>
       <button class="b w" id="goDay">자유 스파링</button>
       <div class="lnks"><button class="lnk" id="goRe">처음 이야기 보기</button></div>
-      <p class="note" id="rec">버전 9.6</p>
+      <p class="note" id="rec">버전 9.7</p>
     </div>
   </section>
 
@@ -348,9 +348,8 @@ const SFX={
   tap(){tone(0,.045,'sine',1150,620,.34,0);tone(0,.03,'triangle',2100,1300,.09,0);noise(0,.018,'bandpass',2600,1700,.22,0)},
   tick(){tone(0,.05,'square',980,960,.12,0)},
   tok(){noise(0,.04,'bandpass',700,500,.6,0)},
-  slip(){const t=base;ping(t,.2,'sine',380,600,.16*0.26,.04)},
-  drop(p){const t=base,k=[0.23,0.306,0.22][p];if(p<2){ping(t,.12,'sine',[255,228][p],[425,370][p],.62*k,.007);ping(t,.1,'sine',[165,150][p],[105,95][p],.42*k,.006);puff(t,.05,'lowpass',[860,770][p],260,.8*k,.006)}
-   else{ping(t,.2,'sine',310,118,.8*k,.007);ping(t,.16,'sine',155,75,.4*k,.006);puff(t,.09,'lowpass',720,200,1.1*k,.006);ping(t+.2,.09,'sine',200,290,.17*k,.01);puff(t+.2,.04,'lowpass',520,220,.2*k,.008)}},
+  slip(){const t=base;puff(t,.1,'bandpass',900,520,.5*0.54,.025)},
+  drop(p){const t=base,k=[0.252,0.315,0.423][p];ping(t,[.075,.08,.1][p],'sine',[230,212,190][p],[118,108,88][p],.9*k,.003);ping(t,[.035,.038,.045][p],'triangle',[440,400,360][p],[250,225,195][p],.42*k,.002);puff(t,[.035,.04,.055][p],'lowpass',[1000,900,800][p],260,1.1*k,.002)},
   ring(){for(let i=0;i<8;i++)tone(i*.07,.07,'square',i%2?1180:940,i%2?1180:940,.12,0)},
   bell(n){for(let k=0;k<(n||1);k++)for(const [f,g] of [[820,.5],[1640,.28],[2310,.2],[3300,.1]])tone(k*.24,.9,'sine',f,f*.995,g,1)}
 };
@@ -1332,7 +1331,7 @@ $('sSkip').onclick=()=>{ST.skip=1;vStop();ST.ans&&ST.ans(-1);ST.cut&&ST.cut();ST
 /* ----- 장면들 ----- */
 const coachIn=()=>{world();ST.face=1;face('grin',9e9)};
 /* 글러브가 가방에서 빠져 계단을 굴러 내려온다. [걸리는 시간, x, y, 크기, 튀는 높이, 도는 각도, 닿는 소리, 글자] */
-const DROP=[[230,238,436,.62,0,14],[360,262,560,.86,26,150,0,'톡'],[400,176,664,1.2,74,330,1,'통'],[470,196,668,1.62,84,712,2,'툭!']];
+const DROP=[[230,238,436,.62,0,14],[360,262,560,.86,26,150,0,'툭'],[400,176,664,1.2,74,330,1,'툭'],[470,196,668,1.62,84,712,2,'툭!']];
 const dropAt=d=>{let t=d,a=[232,462,.6,0];for(const g of DROP){const [ms,x,y,z,h,r]=g;if(t<=ms){const q=t/ms,e=h?q:1-(1-q)*(1-q);return[lerp(a[0],x,q),lerp(a[1],y,h?q*q*.55+q*.45:e)-4*h*q*(1-q),lerp(a[2],z,q),lerp(a[3],r,q)]}t-=ms;a=[x,y,z,r]}return a};
 function dropGlove(p){return new Promise(res=>{const G=p.querySelector('.drop'),H=[...p.querySelectorAll('.gh')],F=p.querySelector('.dfx'),set=(g,v)=>g.setAttribute('transform',`translate(${v[0].toFixed(1)} ${v[1].toFixed(1)}) rotate(${v[3].toFixed(1)}) scale(${v[2].toFixed(3)})`),all=DROP.reduce((n,g)=>n+g[0],0),t0=performance.now();let k=0,at=0;ST.dk=1;
   const land=g=>{const [,x,y,z,,,p2,w]=g,n=9,big=p2===2,r1=big?138:54*z,r2=big?92:34*z;let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?r2:r1;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r*.62).toFixed(1)}
@@ -1409,7 +1408,7 @@ const pickLv=n=>{setLv(n);how()};
 const LVT=['잽, 원투, 쨉쨉투','훅, 어퍼, 리버샷까지','슥빡, 막빡, 위빙까지, 더 빠르게'];
 function setLv(n){LV=n;mem.set('lv',n)}
 function level(){audio();mode='title';M=null;kim=null;show('level');$('lv').innerHTML=LVN.map((t,i)=>{const b=mem.get('best3'+(i?'.'+i:''),0);const ok=can(LVK[i]);return`<button class="${ok?'':'lk'}"><b>${t}</b><em>${!ok?'잠김':b?'최고 '+b.toLocaleString()+'점':''}</em><small>${ok?i===1&&!lw(3)?'훅, 어퍼. 배운 만큼 늘어나요':i===2&&!lw(6)?'더킹, 위빙'+(OPEN?'까지, 더 빠르게':'. 배운 만큼 늘어나요'):LVT[i]:lockTxt(LVK[i])}</small></button>`}).join('');[...$('lv').children].forEach((b,i)=>b.onclick=lkd(LVK[i],()=>pickLv(i)))}
-function title(){mode='title';M=null;resetFx();kim=null;show('title');homeUi();$('rec').innerHTML=(plays?`이 폰에서 ${plays}판<br>`:'')+(matchMedia('(pointer:fine)').matches?'PC: ← → 치기·옆으로, ↓ 위빙, ↑ 어퍼, H 훅<br>':'')+'버전 9.6<br>목소리와 음악, 일부 그림은 AI로 만들었어요'}
+function title(){mode='title';M=null;resetFx();kim=null;show('title');homeUi();$('rec').innerHTML=(plays?`이 폰에서 ${plays}판<br>`:'')+(matchMedia('(pointer:fine)').matches?'PC: ← → 치기·옆으로, ↓ 위빙, ↑ 어퍼, H 훅<br>':'')+'버전 9.7<br>목소리와 음악, 일부 그림은 AI로 만들었어요'}
 function homeUi(){const nw=!mem.get('st.0',0)&&!openAll,f=nw&&!OPEN,B=(id,t,n)=>{const ok=can(n);$(id).className='b w'+(ok?'':' lk');$(id).innerHTML=t+(ok?'':`<small>${lockTxt(n)}</small>`);$(id).hidden=f};$('goSt').hidden=!nw;$('goKim').hidden=f;$('goKim').className=nw?'b w':'b';$('goKim').textContent=OPEN||prog>=24?'12주 과정':`12주 과정 · ${Math.min(12,(prog>>1)+1)}주`;B('go','미트 치기 45초',2);B('goDay','자유 스파링',10);$('goRe').hidden=nw;}
 $('goSt').onclick=introStory;$('goRe').onclick=introStory;
 const lkd=(n,f)=>()=>{audio();if(can(n))f();else{snd('miss');toast(lockTxt(n))}};$('go').onclick=lkd(2,()=>level());$('hGo').onclick=()=>startMitt();$('hPr').onclick=()=>startMitt(1);$('vBack').onclick=title;$('goKim').onclick=list;$('goDay').onclick=lkd(10,()=>day());$('dBack').onclick=title;$('dHow').onclick=()=>fgo(null,1);$('lBack').onclick=title;$('quit').onclick=()=>{paused=false;M?M.mt?level():M.wk?list():day():title()};
