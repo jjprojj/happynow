@@ -13,17 +13,17 @@
 <link rel="canonical" href="https://happynow.haruro.com/onetwo/">
 <link rel="icon" href="icon/icon_192.png">
 <link rel="apple-touch-icon" href="icon/icon_192.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/black-han-sans-c01eb61e.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/do-hyeon-58714959.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="f/black-han-sans-2847f0db.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="f/do-hyeon-d9c51cd2.woff2">
 <link rel="preload" as="fetch" crossorigin href="s/v0-59a16c89.bin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
-@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-c01eb61e.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-l-6403dbe9.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
-@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-58714959.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-l-16aa5297.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
-@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-07ba94cf.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-l-3fc17c64.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-2847f0db.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-l-f2269079.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-d9c51cd2.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-l-cce2edab.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-6db5e338.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-l-fad77d47.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
 
 :root{color-scheme:light;--ink:#1b1726;--teal:#2f9c9b;--red:#e5352b;--yel:#ffc62e;--cream:#fff6e2;--navy:#26356b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -350,8 +350,8 @@ const SFX={
   tap(){tone(0,.045,'sine',1150,620,.34,0);tone(0,.03,'triangle',2100,1300,.09,0);noise(0,.018,'bandpass',2600,1700,.22,0)},
   tick(){tone(0,.05,'square',980,960,.12,0)},
   tok(){noise(0,.04,'bandpass',700,500,.6,0)},
-  slip(){const t=base;puff(t,.08,'bandpass',1300,800,.35*0.4,.02)},
-  drop(p){const t=base,k=[0.535,0.585,0.674][p],m=[1,.93,.86][p];ping(t,.045,'sine',940*m,540*m,.5*k,.001);ping(t,.024,'triangle',1850*m,1200*m,.2*k,.001);puff(t,.016,'bandpass',2400*m,1600*m,.6*k,.001);puff(t,.034,'bandpass',620*m,420*m,.7*k,.002,0,.9)},
+  slip(){const t=base;puff(t,.1,'bandpass',900,520,.5*0.54,.025)},
+  drop(p){const t=base,k=[0.252,0.315,0.423][p];ping(t,[.075,.08,.1][p],'sine',[230,212,190][p],[118,108,88][p],.9*k,.003);ping(t,[.035,.038,.045][p],'triangle',[440,400,360][p],[250,225,195][p],.42*k,.002);puff(t,[.035,.04,.055][p],'lowpass',[1000,900,800][p],260,1.1*k,.002)},
   ring(){for(let i=0;i<8;i++)tone(i*.07,.07,'square',i%2?1180:940,i%2?1180:940,.12,0)},
   bell(n){for(let k=0;k<(n||1);k++)for(const [f,g] of [[820,.5],[1640,.28],[2310,.2],[3300,.1]])tone(k*.24,.9,'sine',f,f*.995,g,1)}
 };
@@ -1333,12 +1333,12 @@ $('sSkip').onclick=()=>{ST.skip=1;vStop();ST.ans&&ST.ans(-1);ST.cut&&ST.cut();ST
 /* ----- 장면들 ----- */
 const coachIn=()=>{world();ST.face=1;face('grin',9e9)};
 /* 글러브가 가방에서 빠져 계단을 굴러 내려온다. [걸리는 시간, x, y, 크기, 튀는 높이, 도는 각도, 닿는 소리, 글자] */
-const DROP=[[230,238,436,.62,0,10],[320,262,540,.84,40,130,0,'톡'],[310,176,606,1.16,54,244,1,'톡'],[330,196,668,1.55,62,352,2,'톡!']];
+const DROP=[[230,238,436,.62,0,14],[360,262,560,.86,26,150,0,'툭'],[400,176,664,1.2,74,330,1,'툭'],[470,196,668,1.62,84,712,2,'툭!']];
 const dropAt=d=>{let t=d,a=[232,462,.6,0];for(const g of DROP){const [ms,x,y,z,h,r]=g;if(t<=ms){const q=t/ms,e=h?q:1-(1-q)*(1-q);return[lerp(a[0],x,q),lerp(a[1],y,h?q*q*.55+q*.45:e)-4*h*q*(1-q),lerp(a[2],z,q),lerp(a[3],r,q)]}t-=ms;a=[x,y,z,r]}return a};
 function dropGlove(p){return new Promise(res=>{const G=p.querySelector('.drop'),H=[...p.querySelectorAll('.gh')],F=p.querySelector('.dfx'),set=(g,v)=>g.setAttribute('transform',`translate(${v[0].toFixed(1)} ${v[1].toFixed(1)}) rotate(${v[3].toFixed(1)}) scale(${v[2].toFixed(3)})`),all=DROP.reduce((n,g)=>n+g[0],0),t0=performance.now();let k=0,at=0;ST.dk=1;
-  const land=g=>{const [,x,y,z,,,p2,w]=g,n=9,big=p2===2,r1=big?112:54*z,r2=big?76:34*z;let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?r2:r1;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r*.62).toFixed(1)}
-    F.insertAdjacentHTML('beforeend',`<g><path d="${d}z" transform="translate(${x} ${y+(big?22:38*z)})" fill="#fff" stroke="#1b1726" stroke-width="5" stroke-linejoin="round"/></g><g><text x="${x+(big?0:x>200?64:-60)}" y="${big?y-92:y-34*z}" font-size="${[50,58,70][p2]}" stroke-width="${big?15:12}">${w}</text></g>`);
-    snd('drop',p2);buzz(12)};
+  const land=g=>{const [,x,y,z,,,p2,w]=g,n=9,big=p2===2,r1=big?138:54*z,r2=big?92:34*z;let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?r2:r1;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r*.62).toFixed(1)}
+    F.insertAdjacentHTML('beforeend',`<g><path d="${d}z" transform="translate(${x} ${y+(big?22:38*z)})" fill="#fff" stroke="#1b1726" stroke-width="5" stroke-linejoin="round"/></g><g><text x="${x+(big?0:x>200?64:-60)}" y="${big?y-104:y-34*z}" font-size="${big?92:44+p2*12}" stroke-width="${big?18:12}">${w}</text></g>`);
+    snd('drop',p2);buzz(big?45:15);if(big){const v=p.querySelector('svg');v.classList.add('dhop')}};
   const f=()=>{if(ST.skip||!ST.on||!p.isConnected){ST.dk=0;return res()}const d=performance.now()-t0;
     while(k<DROP.length&&d>=at+DROP[k][0]){at+=DROP[k][0];const g=DROP[k++];if(g[7])land(g);else snd('slip')}
     set(G,dropAt(Math.min(d,all)));H.forEach((h,i)=>{const q=d-(i?46:92);h.style.visibility=q>240&&d<all?'visible':'hidden';set(h,dropAt(Math.max(0,Math.min(q,all))))});
