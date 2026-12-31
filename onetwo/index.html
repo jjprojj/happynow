@@ -13,17 +13,17 @@
 <link rel="canonical" href="https://happynow.haruro.com/onetwo/">
 <link rel="icon" href="icon/icon_192.png">
 <link rel="apple-touch-icon" href="icon/icon_192.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/black-han-sans-0d8f6690.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/do-hyeon-75bb335f.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="f/black-han-sans-983d4465.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="f/do-hyeon-e8a45608.woff2">
 <link rel="preload" as="fetch" crossorigin href="s/v0-59a16c89.bin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
-@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-0d8f6690.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-l-8446cbd6.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
-@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-75bb335f.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-l-157af179.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
-@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-62495b47.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
-@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-l-16b92fe9.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-983d4465.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Black Han Sans";src:url(f/black-han-sans-l-54bb9c77.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-e8a45608.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Do Hyeon";src:url(f/do-hyeon-l-d1e68000.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
+@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-03a90c99.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:"Nanum Pen Script";src:url(f/nanum-pen-script-l-d247e553.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-007F}
 
 :root{color-scheme:light;--ink:#1b1726;--teal:#2f9c9b;--red:#e5352b;--yel:#ffc62e;--cream:#fff6e2;--navy:#26356b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -324,6 +324,9 @@ function audio(){
 }
 function noise(t,dur,type,f0,f1,g,wet){const s=AC.createBufferSource();s.buffer=nbuf;s.loop=true;const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);f.Q.value=.8;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f).connect(a);a.connect(out);if(wet)a.connect(room);s.start(t,Math.random()*.6);s.stop(t+dur+.02)}
 function tone(t,dur,type,f0,f1,g,wet){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(a);a.connect(out);if(wet)a.connect(room);o.start(t);o.stop(t+dur+.02)}
+function env(t,dur,g,up,wet){const a=AC.createGain();a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+up);a.gain.exponentialRampToValueAtTime(.0006,t+dur);a.connect(out);if(wet)a.connect(room);return a}
+function ping(t,dur,type,f0,f1,g,up=.003,wet=0){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);o.connect(env(t,dur,g,up,wet));o.start(t);o.stop(t+dur+.02)}
+function puff(t,dur,type,f0,f1,g,up=.003,wet=0,q=.7){const s=AC.createBufferSource(),f=AC.createBiquadFilter();s.buffer=nbuf;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);s.connect(f).connect(env(t,dur,g,up,wet));s.start(t,Math.random()*.6);s.stop(t+dur+.02)}
 const SFX={
   pang(o){ // 실제 미트 소리. 연속으로 칠수록 세지고, 연타의 마지막은 더 묵직하게
     o=o||{};const k=Math.min(1,(o.combo||0)/20),last=o.last?1:0;
@@ -347,8 +350,9 @@ const SFX={
   tap(){tone(0,.045,'sine',1150,620,.34,0);tone(0,.03,'triangle',2100,1300,.09,0);noise(0,.018,'bandpass',2600,1700,.22,0)},
   tick(){tone(0,.05,'square',980,960,.12,0)},
   tok(){noise(0,.04,'bandpass',700,500,.6,0)},
-  slip(){noise(0,.11,'bandpass',1500,500,.9,0);tone(.02,.4,'sine',1050,330,.2,0)},
-  drop(p){hit([.75,.95,1.5][p],[.82,.72,.56][p]);tone(0,[.12,.15,.34][p],'sine',[230,200,165][p],[80,64,40][p],[.8,1,1.6][p],p===2?1:0);noise(0,[.05,.06,.12][p],'lowpass',[1100,1000,800][p],180,[.8,1,1.5][p],p===2?1:0)},
+  slip(){const t=base;ping(t,.2,'sine',380,600,.16*0.26,.04)},
+  drop(p){const t=base,k=[0.23,0.306,0.22][p];if(p<2){ping(t,.12,'sine',[255,228][p],[425,370][p],.62*k,.007);ping(t,.1,'sine',[165,150][p],[105,95][p],.42*k,.006);puff(t,.05,'lowpass',[860,770][p],260,.8*k,.006)}
+   else{ping(t,.2,'sine',310,118,.8*k,.007);ping(t,.16,'sine',155,75,.4*k,.006);puff(t,.09,'lowpass',720,200,1.1*k,.006);ping(t+.2,.09,'sine',200,290,.17*k,.01);puff(t+.2,.04,'lowpass',520,220,.2*k,.008)}},
   ring(){for(let i=0;i<8;i++)tone(i*.07,.07,'square',i%2?1180:940,i%2?1180:940,.12,0)},
   bell(n){for(let k=0;k<(n||1);k++)for(const [f,g] of [[820,.5],[1640,.28],[2310,.2],[3300,.1]])tone(k*.24,.9,'sine',f,f*.995,g,1)}
 };
@@ -1261,7 +1265,7 @@ const AD={on:false,show:()=>Promise.resolve()};
 const PIC={"Loh": "p/Loh-3b152c45.webp", "Lask": "p/Lask-7acb07b2.webp", "Ljoy": "p/Ljoy-48f8ae88.webp", "Bo": "p/Bo-d9270275.webp", "Bf": "p/Bf-753904e4.webp", "Cf": "p/Cf-c69f24d4.webp", "Af": "p/Af-76a42e62.webp"};
 addEventListener('load',()=>setTimeout(()=>{const L=Object.values(PIC),f=i=>{if(i>=L.length)return;const m=new Image();m.onload=m.onerror=()=>f(i+1);m.src=L[i]};f(0);f(1)},300));
 const ST={on:0,skip:0,tap:null};
-const OPEN=1; // 1이면 처음부터 모두 열림(웹판)
+const OPEN=1; // 1이면 처음부터 모두 열림. 0이면 앞 판을 해야 다음이 열린다
 let prog=mem.get('prog',0), openAll=0,TRIAL=8;
 const can=n=>n<=TRIAL;                      // n판을 마쳤나 (한 주에 두 판)
 const I5='stroke="#1b1726" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
