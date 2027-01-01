@@ -15,8 +15,8 @@
 <link rel="icon" href="icon/icon_192.png">
 <link rel="apple-touch-icon" href="icon/icon_192.png">
 <style>
-@font-face{font-family:Cover;src:url(fonts/cover.woff2?v=b34dcb43) format("woff2");font-display:block}
-@font-face{font-family:Body;src:url(fonts/body-700.woff2?v=b34dcb43) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Cover;src:url(fonts/cover.woff2?v=67072f23) format("woff2");font-display:block}
+@font-face{font-family:Body;src:url(fonts/body-700.woff2?v=67072f23) format("woff2");font-weight:700;font-display:swap}
 :root{--f:1;--page:#fceecc;--navy:#173652;--coral:#f06e56;--yellow:#fab93b;--u:.5159px}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -128,9 +128,9 @@ window.__up=ps=>Promise.all(ps.map(p=>Promise.resolve(p).catch(()=>0))).then(()=
   <div id="end" aria-live="polite"><h2></h2><div class="sum"><b><span id="points"></span><small>점</small></b><div id="stars" aria-hidden="true"></div></div><dl><div><dt>딱 맞은 박자</dt><dd id="r1"></dd></div><div><dt>박자 차이</dt><dd id="r2"></dd></div></dl><div id="why"></div><div class="two"><button class="big plain" id="again">다시 하기</button><button class="big" id="next">다음 스테이지</button></div><div class="links"><button id="drill" hidden>연습하기</button><button id="retune">박자 맞추기</button><button id="pick">처음으로</button></div></div>
   <div id="hold" role="dialog" aria-modal="true" aria-label="잠깐 멈춤"><div class="sheet"><h3>잠깐 멈춤</h3><div class="tunes" role="group" aria-label="음악 고르기"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10.4 20.4V6.6l11.4-2.3v13.8"/><ellipse cx="7.4" cy="20.6" rx="3.4" ry="2.7" fill="#173652"/><ellipse cx="18.8" cy="18.3" rx="3.4" ry="2.7" fill="#173652"/></svg></div><div class="vol" id="vol2"><button class="spk" aria-label="소리 끄기"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11v6h4l6 5V6l-6 5z" fill="#173652"/><path class="w1" d="M17.6 11.6a3.6 3.6 0 0 1 0 4.8"/><path class="w2" d="M20.4 8.9a7.4 7.4 0 0 1 0 10.2"/><path class="w3" d="M23.2 6.3a11 11 0 0 1 0 15.4"/><path class="off2" d="M19 11l6 6M25 11l-6 6"/></svg></button><input type="range" min="0" max="100" step="5" value="70" aria-label="소리 크기"><button class="hearit"><span>들어 보기</span><i></i><i></i><i></i><i></i><i></i></button></div><p>소리가 작으면 휴대폰 볼륨도 올려 주세요</p><button class="big" id="goon">계속하기</button><button class="big plain" id="gohome">처음으로</button><button class="rated">이용등급 전체이용가 · 게임 정보</button></div></div>
   <div id="demo" role="dialog" aria-modal="true" aria-label="체험판 끝"><div class="sheet"><h3>체험판은 여기까지!</h3><p>누나, 학생, 할머니와 새벽 고양이는<br>토스 앱에서 곧 만나요.</p><button class="big" id="demo1">1스테이지 다시 하기</button><button class="big plain" id="demo0">처음으로</button></div></div>
-  <div id="info" role="dialog" aria-modal="true" aria-label="게임 정보"><div class="sheet"><h3>게임 정보</h3><div class="mark" aria-hidden="true"><b>ALL</b><i>전체이용가</i></div><dl class="facts"><div><dt>게임 이름</dt><dd>윗집 아랫집 (웹 체험판)</dd></div><div><dt>만든 곳</dt><dd>해피나우</dd></div><div><dt>이용등급</dt><dd>전체이용가</dd></div><div><dt>내용정보</dt><dd>해당 없음</dd></div><div><dt>등급 받은 곳</dt><dd>원스토어 (자체등급분류)</dd></div><div><dt>등급 인증번호</dt><dd><span class="no">98c92c85-ad53-8e5e-8f60-3fe32d8aae6c</span></dd></div><div><dt>등급 받은 날</dt><dd>2026년 12월 26일</dd></div><div><dt>체험판 만든 날</dt><dd>2026년 12월 31일</dd></div></dl><button class="big" id="infoff">닫기</button></div></div>
+  <div id="info" role="dialog" aria-modal="true" aria-label="게임 정보"><div class="sheet"><h3>게임 정보</h3><div class="mark" aria-hidden="true"><b>ALL</b><i>전체이용가</i></div><dl class="facts"><div><dt>게임 이름</dt><dd>윗집 아랫집 (웹 체험판)</dd></div><div><dt>만든 곳</dt><dd>해피나우</dd></div><div><dt>이용등급</dt><dd>전체이용가</dd></div><div><dt>내용정보</dt><dd>해당 없음</dd></div><div><dt>등급 받은 곳</dt><dd>원스토어 (자체등급분류)</dd></div><div><dt>등급 인증번호</dt><dd><span class="no">98c92c85-ad53-8e5e-8f60-3fe32d8aae6c</span></dd></div><div><dt>등급 받은 날</dt><dd>2026년 12월 26일</dd></div><div><dt>체험판 만든 날</dt><dd>2027년 1월 1일</dd></div></dl><button class="big" id="infoff">닫기</button></div></div>
   <div id="fin" aria-live="polite"><span class="tag">층간소음 성적표</span><h2></h2><div class="six"></div><dl><div><dt>박자 평균</dt><dd id="f1"></dd></div><div><dt>이웃 매너</dt><dd id="f2"></dd></div></dl><div class="two"><button class="big plain" id="refin">다시 보기</button><button class="big" id="tohome">처음으로</button></div></div>
 </div>
-<script type="module" src="game-b34dcb43.js"></script>
+<script type="module" src="game-67072f23.js"></script>
 </body>
 </html>
